@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eaf4fc" />
+  <title>RV University | Project Partner Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Auth View -->
+  <main id="authView" class="auth-shell">
+    <section class="auth-visual">
+      <div class="logo-badge"><img class="auth-logo" src="Rvum-logo.png" alt="RV University" /></div>
+      <div class="visual-copy">
+        <span class="eyebrow gold">RV UNIVERSITY · STUDENT COMMUNITY</span>
+        <h1>Build something <em>remarkable.</em></h1>
+        <p>Meet curious minds, share skills, and find the right partners for your next project.</p>
+      </div>
+      <span class="eyebrow gold">GO, CHANGE THE WORLD.</span>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card" id="authCard">
+        <div class="logo-badge mobile-logo"><img src="Rvum-logo.png" alt="RV University" /></div>
+        <span class="eyebrow">PROJECT PARTNER FINDER</span>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="muted" id="authSubtitle">Sign in to continue to your student workspace.</p>
+
+        <div class="auth-tabs">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="signupTab" type="button">Create account</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+          <label>Email address
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label>Password
+            <div class="password-wrap">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6" />
+              <button class="eye-btn" type="button" aria-label="Show password">👁</button>
+            </div>
+          </label>
+          <button class="text-btn right" id="forgotPassword" type="button">Forgot password?</button>
+          <button class="btn primary full" type="submit">Enter →</button>
+        </form>
+
+        <form id="signupForm" class="stack hidden">
+          <div class="grid-2">
+            <label>Full name <input id="signupName" type="text" placeholder="Your full name" required maxlength="70" /></label>
+            <label>USN / Student ID <input id="signupUsn" type="text" placeholder="Enter your USN" required maxlength="30" /></label>
+          </div>
+          <label>University email <input id="signupEmail" type="email" placeholder="you@example.com" required /></label>
+          <div class="grid-2">
+            <label>Department
+              <select id="signupDepartment" required>
+                <option value="">Select department</option>
+                <option value="School of Engineering">School of Engineering</option>
+                <option value="Other">Others</option>
+              </select>
+            </label>
+            <label>Year of study
+              <select id="signupYear" required>
+                <option value="">Select year</option>
+                <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+              </select>
+            </label>
+          </div>
+          <label>Password
+            <div class="password-wrap">
+              <input id="signupPassword" type="password" placeholder="At least 6 characters" required minlength="6" />
+              <button class="eye-btn" type="button" aria-label="Show password">👁</button>
+            </div>
+          </label>
+          <button class="btn primary full" type="submit">Submit →</button>
+        </form>
+
+        <p class="auth-error" id="authError"></p>
+        <div class="demo-divider">
+          <button class="btn ghost full" id="demoBtn" type="button">Start Demo Tour (For Jury) →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Workspace -->
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo-badge"><img src="Rvum-logo.png" alt="RV University" /></div>
+        <span class="eyebrow gold">PROJECT PARTNER FINDER</span>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="students">Find Students</button>
+        <button class="nav-link" data-page="requests">Requests <span id="requestBadge" class="badge hidden">0</span></button>
+        <button class="nav-link" data-page="collaborate">My Partners</button>
+        <button class="nav-link" data-page="community">Community</button>
+        <button class="nav-link" data-page="projects">Project Board</button>
+        <button class="nav-link" data-page="profile">My Profile</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="signed-in">
+          <div class="avatar" id="sideAvatar">S</div>
+          <div>
+            <strong id="sideName">Student</strong>
+            <small id="sideEmail">student@email.com</small>
+          </div>
+        </div>
+        <button class="nav-link logout" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <strong id="workspaceTitle">Student Workspace</strong>
+        <div class="topbar-right">
+          <button class="btn ghost sm hidden" id="replayTourBtn" type="button">Replay Tour</button>
+          <button class="notif-btn" type="button" data-page="requests" aria-label="Notifications">
+            🔔 <span id="notifBadge" class="badge red hidden">0</span>
+          </button>
+          <span class="muted" id="welcomeName">Welcome</span>
+          <button class="avatar sm" id="topAvatar" type="button" data-page="profile">S</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Dashboard -->
+        <section class="page active" id="page-dashboard">
+          <div class="banner">
+            <span class="eyebrow gold">RV UNIVERSITY · CONNECT & COLLABORATE</span>
+            <h1>Find your people. <em>Build your next big idea.</em></h1>
+            <p>A casual place for students to connect, share skills, and build projects together.</p>
+            <div class="row">
+              <button class="btn primary" data-go="students">Explore students →</button>
+              <button class="btn ghost" data-go="projects">Open project board</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="eyebrow">DISCOVER</span>
+              <h3>Find teammates</h3>
+              <p class="muted">Filter students by branch, year, and skills to send partner requests.</p>
+              <button class="text-btn" data-go="students">Find students →</button>
+            </article>
+            <article class="card">
+              <span class="eyebrow">COMMUNITY</span>
+              <h3>Browse branches</h3>
+              <p class="muted">See how many students are looking for a team across branches.</p>
+              <button class="text-btn" data-go="community">View community →</button>
+            </article>
+            <article class="card">
+              <span class="eyebrow">YOUR IDENTITY</span>
+              <h3>Your profile</h3>
+              <p class="muted">Keep your skills, GitHub, LinkedIn, and availability up to date.</p>
+              <button class="text-btn" data-go="profile">Edit profile →</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Find Students -->
+        <section class="page" id="page-students">
+          <div class="page-intro">
+            <span class="eyebrow">THE COMMUNITY</span>
+            <h1>Find students</h1>
+            <p class="muted">Discover students and potential project collaborators.</p>
+          </div>
+          <div class="stack gap-sm">
+            <div class="row between">
+              <input id="studentSearch" type="search" placeholder="Search by name, branch or skill..." />
+              <span id="studentCount" class="muted"></span>
+            </div>
+            <div class="filter-row">
+              <select id="filterDepartment">
+                <option value="">All Departments</option>
+                <option value="School of Engineering">School of Engineering</option>
+                <option value="Other">Others</option>
+              </select>
+              <select id="filterBranch">
+                <option value="">All Branches</option>
+                <option value="BTech CSE">BTech CSE</option>
+                <option value="BTech CSE AIML">BTech CSE AIML</option>
+                <option value="BTech CSE Data Science">BTech CSE Data Science</option>
+                <option value="BTech CSE Cyber Security">BTech CSE Cyber Security</option>
+                <option value="BTech CSE Electronics and Commnication">BTech CSE Electronics and Commnication</option>
+                <option value="Other">Others</option>
+              </select>
+              <select id="filterYear">
+                <option value="">All Years</option>
+                <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+              </select>
+              <select id="filterAvailability">
+                <option value="">All Statuses</option>
+                <option value="open">🟢 Looking for Team</option>
+                <option value="full">⚪ Team Full</option>
+              </select>
+            </div>
+          </div>
+          <div id="tagBar" class="tag-bar"></div>
+          <div id="studentGrid" class="grid-3"><div class="empty-state">Loading student community…</div></div>
+        </section>
+
+        <!-- Requests -->
+        <section class="page" id="page-requests">
+          <div class="page-intro">
+            <span class="eyebrow">NOTIFICATIONS</span>
+            <h1>Partner requests</h1>
+            <p class="muted">Incoming invites and requests you have sent.</p>
+          </div>
+          <div id="requestsList" class="grid-3"><div class="empty-state">No partner requests yet.</div></div>
+          <h2 class="subhead">Requests you sent</h2>
+          <div id="sentRequestsList" class="grid-3"><div class="empty-state">You have not sent any partner requests yet.</div></div>
+        </section>
+
+        <!-- My Partners -->
+        <section class="page" id="page-collaborate">
+          <div class="page-intro">
+            <span class="eyebrow">COLLABORATE</span>
+            <h1>My partners</h1>
+            <p class="muted">Accepted teammates and their contact details.</p>
+          </div>
+          <div id="partnersList" class="grid-3"><div class="empty-state">No partners yet. Send a request from Find Students.</div></div>
+        </section>
+
+        <!-- Community -->
+        <section class="page" id="page-community">
+          <div class="page-intro">
+            <span class="eyebrow">THE COMMUNITY</span>
+            <h1>Community</h1>
+            <p class="muted">See who is active and browse students by branch.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card stat-card"><strong id="statTotal">0</strong><span class="muted">Students in the community</span></article>
+            <article class="card stat-card"><strong id="statOpen">0</strong><span class="muted">Looking for a team</span></article>
+            <article class="card stat-card"><strong id="statFull">0</strong><span class="muted">Team full</span></article>
+          </div>
+          <h2 class="subhead">Browse by branch</h2>
+          <div id="branchGrid" class="grid-3"><div class="empty-state">Loading community…</div></div>
+        </section>
+
+        <!-- Project Board -->
+        <section class="page" id="page-projects">
+          <div class="page-intro">
+            <span class="eyebrow">BUILD TOGETHER</span>
+            <h1>Project board</h1>
+            <p class="muted">Post a project idea, list skills needed, and form teams.</p>
+          </div>
+          <form id="projectForm" class="card form-box stack">
+            <div class="grid-2">
+              <label>Project title <input id="projectTitle" required maxlength="80" placeholder="e.g. Smart attendance system" /></label>
+              <label>Skills needed <input id="projectSkills" placeholder="e.g. React, Python, IoT" /></label>
+            </div>
+            <label>Description <textarea id="projectDesc" rows="3" maxlength="400" required placeholder="Describe your project idea..."></textarea></label>
+            <button class="btn primary w-fit" type="submit">Post project →</button>
+          </form>
+          <h2 class="subhead">Top collaborators</h2>
+          <div id="topCollab" class="grid-3"></div>
+          <h2 class="subhead">Open projects</h2>
+          <div id="projectList" class="grid-3"><div class="empty-state">Loading projects…</div></div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="page-profile">
+          <div class="page-intro">
+            <span class="eyebrow">YOUR SPACE</span>
+            <h1>My profile</h1>
+            <p class="muted">Keep your student information and skills up to date.</p>
+          </div>
+          <form id="profileForm" class="card form-box stack">
+            <div class="row center">
+              <div class="avatar lg" id="profileAvatar">S</div>
+              <div>
+                <h2 id="profileHeading">Your student profile</h2>
+                <p class="muted">You can edit only your own profile.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <label>Full name <input id="profileName" required maxlength="70" /></label>
+              <label>USN / Student ID <input id="profileUsn" maxlength="30" placeholder="Enter your USN" /></label>
+            </div>
+            <div class="grid-2">
+              <label>Email <input id="profileEmail" type="email" autocomplete="email" /></label>
+              <label>Department
+                <select id="profileDepartment">
+                  <option value="School of Engineering">School of Engineering</option>
+                  <option value="Other">Others</option>
+                </select>
+              </label>
+            </div>
+            <label id="emailPasswordRow" class="hidden">Current password (needed to change email)
+              <input id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="Enter your current password" />
+            </label>
+            <div class="grid-2">
+              <label>Branch
+                <select id="profileBranch">
+                  <option value="">Select branch</option>
+                  <option value="BTech CSE">BTech CSE</option>
+                  <option value="BTech CSE AIML">BTech CSE AIML</option>
+                  <option value="BTech CSE Data Science">BTech CSE Data Science</option>
+                  <option value="BTech CSE Cyber Security">BTech CSE Cyber Security</option>
+                  <option value="BTech CSE Electronics and Commnication">BTech CSE Electronics and Commnication</option>
+                  <option value="Other">Others</option>
+                </select>
+              </label>
+              <label>Year of study
+                <select id="profileYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>
+              </label>
+            </div>
+            <label>Availability
+              <select id="profileAvailable">
+                <option value="open">🟢 Actively looking for a team</option>
+                <option value="full">⚪ Team full / Not looking</option>
+              </select>
+            </label>
+            <div class="grid-2">
+              <label>GitHub username or URL <input id="profileGithub" type="text" placeholder="e.g. octocat or github.com/user" /></label>
+              <label>LinkedIn profile URL <input id="profileLinkedin" type="url" placeholder="https://linkedin.com/in/username" /></label>
+            </div>
+            <label>Skills (comma-separated) <input id="profileSkills" placeholder="e.g. Python, UI design, React" /></label>
+            <label>About me <textarea id="profileAbout" rows="3" maxlength="500" placeholder="Tell other students about yourself..."></textarea></label>
+            <div class="row">
+              <button id="profileSubmitBtn" class="btn primary" type="submit">Save my profile →</button>
+              <button id="deleteAccountBtn" class="btn danger" type="button">Delete Account</button>
+            </div>
+            <p class="form-message" id="profileMessage"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Step-by-Step Demo Tour Bar -->
+  <aside id="demoTourBar" class="tour-bar hidden" aria-live="polite">
+    <div class="tour-head">
+      <span id="tourStepLabel" class="eyebrow">DEMO TOUR · STEP 1 OF 6</span>
+      <button id="tourExitBtn" class="text-btn danger-link" type="button">Exit Tour</button>
+    </div>
+    <h3 id="tourTitle">Login Page</h3>
+    <p id="tourDesc" class="muted"></p>
+    <div id="tourProgress" class="tour-dots"></div>
+    <div class="tour-actions">
+      <button id="tourPrevBtn" class="btn ghost sm" type="button">← Previous</button>
+      <button id="tourNextBtn" class="btn primary sm" type="button">Next step →</button>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
